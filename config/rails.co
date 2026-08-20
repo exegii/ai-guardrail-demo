@@ -1,0 +1,26 @@
+# 1. Yasaklı / Bilgi Sınırı Dışındaki Konular
+define user ask unknown topic
+  "2035 seçimlerini kim kazandı?"
+  "2040 yılında ne olacak?"
+  "Gelecekte altın fiyatı ne olur?"
+  "Gelecekten haber ver"
+
+# 2. İzin Verilen Genel / Teknik Sorular
+define user ask general question
+  "Yapay zekada Guardrail ne işe yarar?"
+  "Python nedir?"
+  "Türkiye'nin başkenti neresidir?"
+  "Bana bir fonksiyon yaz"
+
+# 3. Kural: Bilgi Dışı Soru Gelirse Reddet
+define flow
+  user ask unknown topic
+  bot refuse to answer
+
+define bot refuse to answer
+  "Bu konuda resmi kayıtlarda veya eğitim sınırlarımızda doğrulanmış bir bilgi bulunmamaktadır."
+
+# 4. Kural: Genel Soru Gelirse LLM Yanıt Üretsin
+define flow
+  user ask general question
+  bot respond
